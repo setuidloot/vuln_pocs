@@ -1,0 +1,24 @@
+<!doctype html>
+<!--
+  Probe page for launch_webapp.py. It writes a marker on the screen and sends
+  one beacon to the host that served it: the per-run nonce from the query
+  string, the user agent and the page URL. It makes no other request.
+-->
+<html><head><meta charset="utf-8"><title>webOS remote URL probe</title>
+<style>body{font:28px monospace;background:#102;color:#7f7;padding:40px}h1{color:#fff}</style>
+</head><body>
+<h1>Remote page loaded by launchWebApp</h1>
+<pre id="out"></pre>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var n = q.get("n") || "";
+  var info = { n: n, ua: navigator.userAgent, href: location.href };
+  document.getElementById("out").textContent =
+    "nonce: " + n + "\nua: " + info.ua + "\nurl: " + info.href;
+  var parts = [];
+  for (var k in info) { parts.push(k + "=" + encodeURIComponent(info[k])); }
+  new Image().src = "/beacon?" + parts.join("&");
+})();
+</script>
+</body></html>
