@@ -14,6 +14,7 @@
 | Fixed versions | None known |
 | CWE | CWE-749, CWE-346 |
 | CVSS v3.1 | 4.6 MEDIUM `CVSS:3.1/AV:A/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N` |
+| CVSS v4.0 | 4.8 MEDIUM `CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:A/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N` |
 | Credit | setuidloot |
 | Advisory | None |
 
@@ -59,6 +60,20 @@ The attacker runs JavaScript in a web application on the TV. The page can show a
 - `C:L`: The page can read data in its own web context and send requests on the network of the TV.
 - `I:L`: The page can change what the TV shows on its screen.
 - `A:N`: The attack does not stop or slow a service on the TV.
+
+### CVSS v4.0
+
+- `AV:A`: The attacker must be on the local network of the TV to reach TCP port 3000 or 3001.
+- `AC:L`: The attacker sends one request after the pairing and defeats no protection.
+- `AT:N`: The attack needs no TV setting or state other than the accepted pairing.
+- `PR:N`: The attacker needs no account or credentials on the TV.
+- `UI:A`: The user must accept one "Connection Request" prompt on the TV.
+- `VC:L`: The page can read data in its own web context and send requests on the network of the TV.
+- `VI:L`: The page can change what the TV shows on its screen.
+- `VA:N`: The attack does not stop or slow a service on the TV.
+- `SC:N`: The page sends requests from the TV, but the attacker is already on that network. The attacker gets no new access to data on other systems.
+- `SI:N`: The attack does not change data on a system other than the TV.
+- `SA:N`: The attack does not stop a service on a system other than the TV.
 
 ## Proof of concept
 
