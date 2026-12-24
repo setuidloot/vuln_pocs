@@ -14,6 +14,7 @@
 | Fixed versions | None known |
 | CWE | CWE-295, CWE-345 |
 | CVSS v3.1 | 7.4 HIGH `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N` |
+| CVSS v4.0 | 9.1 CRITICAL `CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N` |
 | Advisory | https://lgsecurity.lge.com/bulletins/tv#updateDetails |
 
 ## Summary
@@ -66,6 +67,20 @@ The attacker reads each SDP request from the TV. The requests contain the device
 - `C:H`: The attacker reads all SDP requests, which include the device identifier and the access token.
 - `I:H`: The attacker changes or replaces all SDP responses that the TV accepts.
 - `A:N`: The attack does not stop or slow a service on the TV.
+
+### CVSS v4.0
+
+- `AV:N`: The attacker intercepts TLS connections from the TV to the SDP servers on the internet.
+- `AC:L`: The attacker defeats no protection. When no response contains `X-Server-Time`, `sdx` skips the certificate checks.
+- `AT:P`: The attacker must answer DNS for the TV or be on its network path, and hold this position when `sdx` starts.
+- `PR:N`: The attacker needs no account or credentials on the TV.
+- `UI:N`: The user does nothing.
+- `VC:H`: The attacker reads all SDP requests, which include the device identifier and the access token.
+- `VI:H`: The attacker changes or replaces all SDP responses that the TV accepts.
+- `VA:N`: The attack does not stop or slow a service on the TV.
+- `SC:N`: The attack does not expose data on a system other than the TV.
+- `SI:N`: The attack does not change data on a system other than the TV.
+- `SA:N`: The attack does not stop a service on a system other than the TV.
 
 ## Proof of concept
 
