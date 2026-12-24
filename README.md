@@ -23,7 +23,7 @@ The last column of the index is the SHA-256 hash of each `SHA256SUMS` file.
 
 ## Index
 
-1 vulnerability.
+2 vulnerabilities.
 
 | Vendor | Product | Type | ID | CVE | Vendor ID | Platforms / models | CVSS | Title | SHA256SUMS hash |
 |---|---|---|---|---|---|---|---|---|---|
