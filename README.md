@@ -6,7 +6,7 @@ Each vulnerability has its own directory, `<vendor>/<product>/<id>-<name>/`.
 Each directory contains these files:
 
 - `README.md`: the writeup.
-- `cvss-v3.1.json`, `cvss-v4.0.json`, or both: the CVSS score in FIRST JSON format.
+- `cve-record.json`: a CVE JSON 5.1 record with the CVSS 4.0 metrics (and CVSS 3.1, if given).
 - `poc/`: the PoC code.
 - `SHA256SUMS`: the SHA-256 hash of each file in the directory.
 
@@ -27,5 +27,5 @@ The last column of the index is the SHA-256 hash of each `SHA256SUMS` file.
 
 | Vendor | Product | Type | ID | CVE | Vendor ID | Platforms / models | CVSS | Title | SHA256SUMS hash |
 |---|---|---|---|---|---|---|---|---|---|
-| LG Electronics | webOS TV | Smart TV | [LGTV-2026-0001](lg/webos-tv/LGTV-2026-0001-sdx-skips-tls-certificate-checks-until-an/) | Not assigned | LVE-2026-0374 | m16p / W17H, o18 / W18O, m16p3 / W19H, o20 / W20O, o20n / W21O, k8hp / W22H, o22n / W23O, o22n3 / W24G+W25G; OLED65C4PUA, OLED65C5PUA, OLED77B2AUA | 7.4 High (v3.1) | `sdx` skips TLS certificate checks until an unauthenticated header sets the clock | `90ad8924355d10b33766557b14ff0c02732651de929704ede9824fdc03cdbe7b` |
+| LG Electronics | webOS TV | Smart TV | [LGTV-2026-0001](lg/webos-tv/LGTV-2026-0001-sdx-skips-tls-certificate-checks-until-an/) | Not assigned | LVE-2026-0374 | m16p / W17H, o18 / W18O, m16p3 / W19H, o20 / W20O, o20n / W21O, k8hp / W22H, o22n / W23O, o22n3 / W24G+W25G; OLED65C4PUA, OLED65C5PUA, OLED77B2AUA | 7.4 High (v3.1)<br>9.1 Critical (v4.0) | `sdx` skips TLS certificate checks until an unauthenticated header sets the clock | `a1a6febdd92766a06b195975f02ef44a40ca1a7a68c84844f2c96bf53909163d` |
 | LG Electronics | webOS TV | Smart TV | [LGTV-2026-0011](lg/webos-tv/LGTV-2026-0011-ssap-launchwebapp-loads-and-runs-a-page-from/) | Not assigned | None | m16p / W17H, o18 / W18O, m16p3 / W19H, o20 / W20O, o20n / W21O, k8hp / W22H, o22n / W23O, o22n3 / W24G+W25G; OLED77B2AUA (tested), OLED65C4PUA, OLED65C5PUA | 4.6 Medium (v3.1) | SSAP `launchWebApp` loads and runs a page from any URL | `6c00ffe6c058f827068828031601d0b32267878381eda5de15f19307270c763e` |
