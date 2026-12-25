@@ -32,6 +32,8 @@ These are examples of the reasons:
 - The vendor did not agree with our assessment.
 - The vendor stated that the vulnerability was already reported, but did not give a public reference.
 - The vendor did not respond.
+- We reported the vulnerability to a CVE Numbering Authority (CNA) or to the CNA of Last Resort (CNA-LR), but did not get a response.
+  A possible cause is the large number of vulnerabilities that researchers find at this time.
 
 ## Index
 
