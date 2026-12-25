@@ -37,7 +37,7 @@ These are examples of the reasons:
 
 ## Index
 
-9 vulnerabilities, in one table for each credit.
+10 vulnerabilities, in one table for each credit.
 
 ### Reported before us, our PoC
 
@@ -57,3 +57,9 @@ These are examples of the reasons:
 | LG Electronics | webOS TV | Smart TV | [LGTV-2026-0033](lg/webos-tv/LGTV-2026-0033-billing-set-with-type-tostring-stops-the-shared/) | Not assigned | None | o20n / W21O, k8hp / W22H, o22n / W23O, o22n3 / W24G+W25G; OLED77B2AUA (tested) | 3.3 Low (v3.1)<br>4.8 Medium (v4.0) | `billing/set` with type `toString` stops the shared JavaScript service process | `cee87d57f50b68ddacfaf504ff70497a25b295fac9558be0c09ab39f173e8be6` |
 | LG Electronics | webOS TV | Smart TV | [LGTV-2026-0038](lg/webos-tv/LGTV-2026-0038-securitymanager-gives-a-device-identity-token/) | Not assigned | None | m16p / W17H, o18 / W18O, m16p3 / W19H, o20 / W20O, o20n / W21O, k8hp / W22H, o22n / W23O, o22n3 / W24G+W25G; OLED77B2AUA (tested) | 5.5 Medium (v3.1)<br>6.8 Medium (v4.0) | `securitymanager` gives a device identity token to callers in the `public` group | `a7dbc36919bc9848a3f454b89054c8d101d3f421b8cbcecb2d678ce42d7b77a7` |
 | LG Electronics | webOS TV | Remote control | [LGTV-2026-0048](lg/webos-tv/LGTV-2026-0048-magic-remote-starts-its-microphone-on-one/) | Not assigned | None | k8hp / W22H; MR22N, MR15RA | 5.6 Medium (v3.1)<br>5.9 Medium (v4.0) | Magic Remote starts its microphone on one unauthenticated Bluetooth write | `49367d35719b7a5a4c709cb5595e7c88311685053a5e8e678666f5f0b52a3819` |
+
+### Matthew McCord (blacksheep@mccord.ai)
+
+| Vendor | Product | Type | ID | CVE | Vendor ID | Platforms / models | CVSS | Title | SHA256SUMS hash |
+|---|---|---|---|---|---|---|---|---|---|
+| Hisense | ERF3M90H voice remote | Remote control | [ERF3M90H-F1](hisense/erf3m90h/ERF3M90H-F1-erf3m90h-remote-accepts-a-new-pairing-key-from/) | Not assigned | None | Telink TC32; ERF3M90H | 8.1 High (v3.1)<br>7.2 High (v4.0) | ERF3M90H remote accepts a new pairing key from a spoofed host address | `50493112e64ae63da224b0a7abab89d9e1b45b15553ae28026f786f7c6294307` |
