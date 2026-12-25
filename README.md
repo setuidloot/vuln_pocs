@@ -21,6 +21,18 @@ shasum -a 256 -c SHA256SUMS
 On Linux, use `sha256sum -c SHA256SUMS`.
 The last column of the index is the SHA-256 hash of each `SHA256SUMS` file.
 
+## CVE and vendor numbers
+
+We notified the vendor of each vulnerability in this repository.
+We gave the vendor a reasonable period to release a patch before we published the writeup.
+
+Some vulnerabilities have no CVE number or no vendor number.
+These are examples of the reasons:
+
+- The vendor did not agree with our assessment.
+- The vendor stated that the vulnerability was already reported, but did not give a public reference.
+- The vendor did not respond.
+
 ## Index
 
 9 vulnerabilities.
