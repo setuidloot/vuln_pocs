@@ -37,7 +37,7 @@ These are examples of the reasons:
 
 ## Index
 
-14 vulnerabilities, in one table for each credit.
+15 vulnerabilities, in one table for each credit.
 
 ### Reported before us, our PoC
 
@@ -59,6 +59,7 @@ These are examples of the reasons:
 | LG Electronics | webOS TV | Smart TV | [LGTV-2026-0038](lg/webos-tv/LGTV-2026-0038-securitymanager-gives-a-device-identity-token/) | Not assigned | None | m16p / W17H, o18 / W18O, m16p3 / W19H, o20 / W20O, o20n / W21O, k8hp / W22H, o22n / W23O, o22n3 / W24G+W25G; OLED77B2AUA (tested) | 5.5 Medium (v3.1)<br>6.8 Medium (v4.0) | `securitymanager` gives a device identity token to callers in the `public` group | `a7dbc36919bc9848a3f454b89054c8d101d3f421b8cbcecb2d678ce42d7b77a7` |
 | LG Electronics | webOS TV | Remote control | [LGTV-2026-0048](lg/webos-tv/LGTV-2026-0048-magic-remote-starts-its-microphone-on-one/) | Not assigned | None | k8hp / W22H; MR22N, MR15RA | 5.6 Medium (v3.1)<br>5.9 Medium (v4.0) | Magic Remote starts its microphone on one unauthenticated Bluetooth write | `49367d35719b7a5a4c709cb5595e7c88311685053a5e8e678666f5f0b52a3819` |
 | LG Electronics | webOS TV | Smart TV | [LGTV-2026-0058](lg/webos-tv/LGTV-2026-0058-deviceid-getids-returns-the-mac-address-and/) | Not assigned | None | o18 / W18O, m16p3 / W19H, o20 / W20O, o20n / W21O, k8hp / W22H, o22n / W23O, o22n3 / W24G+W25G; OLED77B2AUA (tested) | 3.3 Low (v3.1)<br>4.8 Medium (v4.0) | `deviceid/getIDs` returns the MAC address and LGUDID to any application | `e7b3c26f3513756b6fd6398c9ff7367d2b465c556a7a45e044658a333a4d1f4a` |
+| LG Electronics | webOS TV | Smart TV | [LGTV-2026-0062](lg/webos-tv/LGTV-2026-0062-crypto-decryptfile-writes-a-file-as-root-to-any/) | Not assigned | None | m16p3 / W19H, o20 / W20O, o20n / W21O, W22L, W22P, W22O, o22n / W23O, k8hp / W22H, W24H, W23M, W25P, o22n3 / W24G+W25G, W26O; OLED77B2AUA (tested) | 8.8 High (v3.1)<br>8.5 High (v4.0) | `crypto/decryptFile` writes a file as root to any path | `e2430154639d94a792487fdc231c86d11fe594029cf4600d0d172210a2c3cf8e` |
 | LG Electronics | webOS TV | Smart TV | [LGTV-2026-0098](lg/webos-tv/LGTV-2026-0098-micomservice-writes-unsigned-firmware-from-any/) | Not assigned | None | W22O, o22n / W23O, k8hp / W22H, W24H, W23M, W25P, o22n3 / W24G+W25G, W26O; 27LX6T (StanbyME 2) | 8.4 High (v3.1)<br>6.2 Medium (v4.0) | `micomservice` writes unsigned firmware from any application to the Zerowatt microcontroller | `d05063163d3f7e67f6bd7460e649addc0db0d8efb370c3167ee8983fc911a73c` |
 
 ### Matthew McCord (blacksheep@mccord.ai)
