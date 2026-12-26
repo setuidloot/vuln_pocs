@@ -1,0 +1,234 @@
+{
+ "severDomain": {
+  "10.0.0": [
+   {
+    "domainType": "default",
+    "domain": "nextlgsdp.com",
+    "serviceName": "sdp_auth",
+    "baseResource": "auth/10.0.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "nextlgsdp.com",
+    "serviceName": "sdp_init",
+    "baseResource": "init/10.0.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "nextlgsdp.com",
+    "serviceName": "sdp_common",
+    "baseResource": "common/10.0.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "nextlgsdp.com",
+    "serviceName": "sdp_logging",
+    "baseResource": "logging/10.0.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "nextlgsdp.com",
+    "serviceName": "sdp_home",
+    "baseResource": "home/10.0.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "nextlgsdp.com",
+    "serviceName": "sdp_nlp",
+    "baseResource": "nlp/10.0.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "nextlgsdp.com",
+    "serviceName": "sdp_onnow",
+    "baseResource": "onnow/10.0.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "nextlgsdp.com",
+    "serviceName": "sdp_search",
+    "baseResource": "search/10.0.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "nextlgsdp.com",
+    "serviceName": "sdp_apps",
+    "baseResource": "apps/10.0.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "nextlgsdp.com",
+    "serviceName": "sdp_apps_resource",
+    "baseResource": "apps-resource/10.0.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "ibs.nextlgsdp.com",
+    "serviceName": "ibis_secure",
+    "baseResource": "ibs/10.1.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "ibsstat.nextlgsdp.com",
+    "serviceName": "ibis_stat_secure",
+    "baseResource": "ibs/10.0.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "rdx2.nextlgsdp.com",
+    "serviceName": "rdx_secure",
+    "baseResource": "rdx/7.0.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "nextlgsdp.com",
+    "serviceName": "sdp_airplay",
+    "baseResource": "airplay/10.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "api.lgtviot.com",
+    "serviceName": "iot",
+    "baseResource": "v3.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "voice_proxy_secure",
+    "baseResource": "proxy/wise30/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "nudge.lgtvcommon.com",
+    "serviceName": "nudge_secure",
+    "baseResource": "nudge/nextsdp/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "nudge.lgtvcommon.com",
+    "serviceName": "nudge_log_secure",
+    "baseResource": "nudge/nextsdp/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "homeprv.lgtvcommon.com",
+    "serviceName": "homeprv_secure",
+    "baseResource": "nextsdp/homeprv/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "wiseconfig.lgtvcommon.com",
+    "serviceName": "service_setting_secure",
+    "baseResource": "nextsdp/smartConfig/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "pnv.lgtvcommon.com",
+    "serviceName": "cpv_secure",
+    "baseResource": "rest/csi/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "recommend.lgtvcommon.com",
+    "serviceName": "recommend_secure",
+    "baseResource": "recommend/nextsdp/10.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "recommend.lgtvcommon.com",
+    "serviceName": "tlamp_secure",
+    "baseResource": "tlamp/nextsdp/10.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "iot_push_secure",
+    "baseResource": "commonpush/v2.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "iot_sports_secure",
+    "baseResource": "sports/v6.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "cdp_service_secure",
+    "baseResource": "cmp/api/v3.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "lgshop_secure",
+    "baseResource": "lgsp/wise30/v1/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "cpauth_secure",
+    "baseResource": "auth/wise30/v1.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "cdpbeacon_secure",
+    "baseResource": "cmp/api/v3/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "rdxdev_secure",
+    "baseResource": "devlog/wise30/v1.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "wiseresource.lgtvcommon.com",
+    "serviceName": "wise_resource_secure",
+    "baseResource": "commonResource/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "qcardservice.lgtvcommon.com",
+    "serviceName": "qcard",
+    "baseResource": "v1.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "lggalleryplus.com",
+    "serviceName": "lg_gallery_plus",
+    "baseResource": "dc/api/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "recommend.lgtvcommon.com",
+    "serviceName": "web_browser_rcmd",
+    "baseResource": "web-browser/v1.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "nextlgsdp.com",
+    "serviceName": "sdp_nais",
+    "baseResource": "home/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "wise_account",
+    "baseResource": "account/11.2.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "lgshoplog_secure",
+    "baseResource": "lgsplog/wise30/v1/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "buddy",
+    "baseResource": "buddy/"
+   }
+  ]
+ }
+}
