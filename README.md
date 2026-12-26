@@ -24,6 +24,28 @@ These are examples of the reasons:
 - We reported the vulnerability to a CVE Numbering Authority (CNA) or to the CNA of Last Resort (CNA-LR), but did not get a response.
   A possible cause is the large number of vulnerabilities that researchers find at this time.
 
+## Caution and license
+
+Use the PoC code at your own risk. It has no warranty.
+A PoC can stop a device or change its data.
+Use a PoC only on a device that you own or have permission to test.
+
+You can use, copy, change and distribute all files in this repository for any purpose, with or without a fee.
+No condition applies. This is the BSD Zero Clause License (0BSD):
+
+```
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+```
+
 ## Index
 
 ### Reported before us, our PoC
