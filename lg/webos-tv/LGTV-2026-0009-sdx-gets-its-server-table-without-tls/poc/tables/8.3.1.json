@@ -1,0 +1,196 @@
+{
+ "severDomain": {
+  "v14.0": [
+   {
+    "domainType": "default",
+    "domain": "lgtvsdp.com",
+    "serviceNames": [
+     "sdp",
+     "sdp_secure",
+     "sdp_devauth",
+     "sdp_secure_notice",
+     "sdp_terms",
+     "sdp_terms_withdrawal",
+     "sdp_detect_country",
+     "sdp_check_acr",
+     "sdp_oss"
+    ],
+    "baseResource": "rest/sdp/v14.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "lgtvsdp.com",
+    "serviceNames": [
+     "sdp_apps",
+     "sdp_apps_secure",
+     "sdp_apps_provision",
+     "sdp_apps_status"
+    ],
+    "baseResource": "rest/apps/webos8.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "ibs.lgappstv.com",
+    "serviceNames": [
+     "ibis",
+     "ibis_secure"
+    ],
+    "baseResource": "ibs/v3.4/"
+   },
+   {
+    "domainType": "default",
+    "domain": "ibsstat.lgappstv.com",
+    "serviceNames": [
+     "ibis_stat_secure"
+    ],
+    "baseResource": "ibs/v3.4/"
+   },
+   {
+    "domainType": "default",
+    "domain": "rdx2.lgtvsdp.com",
+    "serviceNames": [
+     "rdx",
+     "rdx_secure"
+    ],
+    "baseResource": "/v13.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "api.lgtviot.com",
+    "serviceNames": [
+     "iot"
+    ],
+    "baseResource": "/v2.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "wau.lgtvcommon.com",
+    "serviceNames": [
+     "wau_secure"
+    ],
+    "baseResource": "wau/v1.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "netflixvoice.lgtvcommon.com",
+    "serviceNames": [
+     "voice_proxy_secure"
+    ],
+    "baseResource": "proxy/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "nudge.lgtvcommon.com",
+    "serviceNames": [
+     "nudge_secure",
+     "nudge_log_secure"
+    ],
+    "baseResource": "nudge/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "homeprv.lgtvcommon.com",
+    "serviceNames": [
+     "homeprv_secure"
+    ],
+    "baseResource": "homeprv/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "wiseconfig.lgtvcommon.com",
+    "serviceNames": [
+     "service_setting_secure"
+    ],
+    "baseResource": "smartConfig/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "pnv.lgtvcommon.com",
+    "serviceNames": [
+     "cpv_secure"
+    ],
+    "baseResource": "rest/csi/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "recommend.lgtvcommon.com",
+    "serviceNames": [
+     "recommend_secure"
+    ],
+    "baseResource": "recommend/v1/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "recommend.lgtvcommon.com",
+    "serviceNames": [
+     "tlamp_secure"
+    ],
+    "baseResource": "tlamp/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "commonpush.lgtviot.com",
+    "serviceNames": [
+     "iot_push_secure"
+    ],
+    "baseResource": "v1.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "sports.lgtviot.com",
+    "serviceNames": [
+     "iot_sports_secure"
+    ],
+    "baseResource": "v4.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "cdpsvc.lgtvcommon.com",
+    "serviceNames": [
+     "cdp_service_secure"
+    ],
+    "baseResource": "api/v1.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "lgshopsvc.lgappstv.com",
+    "serviceNames": [
+     "lgshop_secure"
+    ],
+    "baseResource": "lgsp/v1/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "cpauth.lgtvcommon.com",
+    "serviceNames": [
+     "cpauth_secure"
+    ],
+    "baseResource": "auth/v1.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "cdpbeacon.lgtvcommon.com",
+    "serviceNames": [
+     "cdpbeacon_secure"
+    ],
+    "baseResource": "api/v1/beacon/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "rdl.lgtvcommon.com",
+    "serviceNames": [
+     "rdxdev_secure"
+    ],
+    "baseResource": "devlog/v1.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "wiseresource.lgtvcommon.com",
+    "serviceNames": [
+     "wise_resource_secure"
+    ],
+    "baseResource": "commonResource/"
+   }
+  ]
+ }
+}

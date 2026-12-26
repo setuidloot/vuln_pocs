@@ -1,0 +1,246 @@
+{
+ "severDomain": {
+  "default": [
+   {
+    "domainType": "default",
+    "domain": "tv.wiselg.com",
+    "serviceName": "sdp_auth",
+    "baseResource": "auth/11.0.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "tv.wiselg.com",
+    "serviceName": "sdp_init",
+    "baseResource": "init/11.0.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "tv.wiselg.com",
+    "serviceName": "sdp_common",
+    "baseResource": "common/11.0.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "tv.wiselg.com",
+    "serviceName": "sdp_logging",
+    "baseResource": "logging/11.0.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "tv.wiselg.com",
+    "serviceName": "sdp_home",
+    "baseResource": "home/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "sdp_nlp",
+    "baseResource": "nlp/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "sdp_onnow",
+    "baseResource": "content/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "sdp_search",
+    "baseResource": "search/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "sdp_apps",
+    "baseResource": "apps/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "sdp_apps_resource",
+    "baseResource": "appResources/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "ibis_secure",
+    "baseResource": "ibs/11.0.0/"
+   },
+   {
+    "domainType": "default",
+    "domain": "ibsstat.tv.wiselg.com",
+    "serviceName": "ibis_stat_secure",
+    "baseResource": "ibs/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "rdx_secure",
+    "baseResource": "rdx/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "sdp_airplay",
+    "baseResource": "airplay/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "api.lgtviot.com",
+    "serviceName": "iot",
+    "baseResource": "v3.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "voice_proxy_secure",
+    "baseResource": "proxy/wise30/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "nudge_secure",
+    "baseResource": "nudge/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "nudge_log_secure",
+    "baseResource": "nudge/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "homeprv_secure",
+    "baseResource": "homeprv/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "service_setting_secure",
+    "baseResource": "configService/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "recommend_secure",
+    "baseResource": "homeRecommendation/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "tlamp_secure",
+    "baseResource": "homeRecommendation/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "commonpush.lgtviot.com",
+    "serviceName": "iot_push_secure",
+    "baseResource": "v2.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "iot_sports_secure",
+    "baseResource": "sports/v7.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "cdpsvc.lgtvcommon.com",
+    "serviceName": "cdp_service_secure",
+    "baseResource": "api/v2.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "lgshopsvc.lgappstv.com",
+    "serviceName": "lgshop_secure",
+    "baseResource": "lgsp/v1/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "cpauth_secure",
+    "baseResource": "auth/wise30/v1.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "cdpbeacon.lgtvcommon.com",
+    "serviceName": "cdpbeacon_secure",
+    "baseResource": "api/v2/beacon/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "rdxdev_secure",
+    "baseResource": "devlog/wise30/v1.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "qcard",
+    "baseResource": "qCard/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "lggalleryplus.com",
+    "serviceName": "lg_gallery_plus",
+    "baseResource": "dc/api/2.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "web_browser_rcmd",
+    "baseResource": "homeRecommendation/11.0.0/web-browser/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "sdp_nais",
+    "baseResource": "home/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "wise30_device",
+    "baseResource": "device/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "device_keys",
+    "baseResource": "deviceKeys/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "sdp_aiplatform_iot",
+    "baseResource": "aiplatform/iot/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "sdp_aiplatform_proactiveai",
+    "baseResource": "aiplatform/proactiveai/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "sdp_aiplatform_aiconcierge",
+    "baseResource": "aiplatform/aiconcierge/11.0.0/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "sdp_ai_lab",
+    "baseResource": "lab/"
+   },
+   {
+    "domainType": "ric",
+    "domain": "tv.wiselg.com",
+    "serviceName": "upp",
+    "baseResource": "v1/upp/"
+   }
+  ]
+ }
+}
