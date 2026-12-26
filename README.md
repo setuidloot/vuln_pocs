@@ -37,13 +37,14 @@ These are examples of the reasons:
 
 ## Index
 
-16 vulnerabilities, in one table for each credit.
+17 vulnerabilities, in one table for each credit.
 
 ### Reported before us, our PoC
 
 | Vendor | Product | Type | ID | CVE | Vendor ID | Platforms / models | CVSS | Title | SHA256SUMS hash |
 |---|---|---|---|---|---|---|---|---|---|
 | LG Electronics | webOS TV | Smart TV | [LGTV-2026-0001](lg/webos-tv/LGTV-2026-0001-sdx-skips-tls-certificate-checks-until-an/) | Not assigned | LVE-2026-0374 | m16p / W17H, o18 / W18O, m16p3 / W19H, o20 / W20O, o20n / W21O, k8hp / W22H, o22n / W23O, o22n3 / W24G+W25G; OLED65C4PUA, OLED65C5PUA, OLED77B2AUA | 7.4 High (v3.1)<br>9.1 Critical (v4.0) | `sdx` skips TLS certificate checks until an unauthenticated header sets the clock | `a1a6febdd92766a06b195975f02ef44a40ca1a7a68c84844f2c96bf53909163d` |
+| LG Electronics | webOS TV | Smart TV | [LGTV-2026-0009](lg/webos-tv/LGTV-2026-0009-sdx-gets-its-server-table-without-tls/) | Not assigned | None | m16p / W17H, o18 / W18O, m16p3 / W19H, o20 / W20O, o20n / W21O, k8hp / W22H, o22n / W23O, o22n3 / W24G+W25G; OLED77B2AUA (tested) | 7.4 High (v3.1)<br>9.1 Critical (v4.0) | `sdx` gets its server table without TLS certificate checks | `3a98c98881e40cb7fbf676fc6c5d0a19faaa09dfc4a8ce46e95c8bf4e77e0f22` |
 | LG Electronics | webOS TV | Smart TV | [LGTV-2026-0043](lg/webos-tv/LGTV-2026-0043-pmlogdaemon-runs-collectalllog-parameters-in-a/) | Not assigned | LVE-2026-0379 | o20n / W21O, W22O, o22n / W23O, k8hp / W22H, W24H; OLED77B2AUA (tested) | 8.8 High (v3.1)<br>8.5 High (v4.0) | `PmLogDaemon` runs `collectAllLog` parameters in a root shell command | `7804b949bc80a63ba174f6c930741e83aa7ea439c2b4ec6d8acd7004392c02be` |
 
 ### setuidloot / Michael McCord
