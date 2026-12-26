@@ -37,7 +37,7 @@ These are examples of the reasons:
 
 ## Index
 
-11 vulnerabilities, in one table for each credit.
+12 vulnerabilities, in one table for each credit.
 
 ### Reported before us, our PoC
 
@@ -50,6 +50,7 @@ These are examples of the reasons:
 
 | Vendor | Product | Type | ID | CVE | Vendor ID | Platforms / models | CVSS | Title | SHA256SUMS hash |
 |---|---|---|---|---|---|---|---|---|---|
+| LG Electronics | webOS TV | Smart TV | [LGTV-2026-0002](lg/webos-tv/LGTV-2026-0002-voice-model-updater-runs-a-server-supplied/) | Not assigned | None | o20 / W20O, o20n / W21O, W22O, k8hp / W22H, o22n / W23O, o22n3 / W24G+W25G, W26O; OLED65C4PUA, OLED65C5PUA, OLED77B2AUA | 8.1 High (v3.1)<br>9.2 Critical (v4.0) | Voice model updater runs a server-supplied version string in a root shell | `2f9c8b420ba14f2d23eff18248281452fd0e966b3fdf32d89da87280c0aa65a3` |
 | LG Electronics | webOS TV | Smart TV | [LGTV-2026-0003](lg/webos-tv/LGTV-2026-0003-aiservice-runs-a-server-supplied-package-name/) | Not assigned | None | m16p3 / W19H, o20 / W20O, o20n / W21O, k8hp / W22H, o22n / W23O, o22n3 / W24G+W25G; OLED65C4PUA, OLED65C5PUA, OLED77B2AUA | 8.1 High (v3.1)<br>9.2 Critical (v4.0) | `aiservice` runs a server-supplied package name in a root shell | `51fc8b6105e167447c1565cc4326dc6b71925824aa6044518a95488e5c62c44d` |
 | LG Electronics | webOS TV | Smart TV | [LGTV-2026-0011](lg/webos-tv/LGTV-2026-0011-ssap-launchwebapp-loads-and-runs-a-page-from/) | Not assigned | None | m16p / W17H, o18 / W18O, m16p3 / W19H, o20 / W20O, o20n / W21O, k8hp / W22H, o22n / W23O, o22n3 / W24G+W25G; OLED77B2AUA (tested), OLED65C4PUA, OLED65C5PUA | 4.6 Medium (v3.1)<br>4.8 Medium (v4.0) | SSAP `launchWebApp` loads and runs a page from any URL | `f385d333fa42bb9636598b66a73ceafc1440ba94ff5b80d9a2e067a7aecb772a` |
 | LG Electronics | webOS TV | Smart TV | [LGTV-2026-0020](lg/webos-tv/LGTV-2026-0020-livepick-plus-fetches-its-configuration-over/) | Not assigned | None | o20 / W20O, k8lp / W22P, W22L, k8hp / W22H, k24 / W24H, m23 / W23M, o22n3 / W24G+W25G, W25P, W26O; OLED65C4PUA, OLED65C5PUA | 3.7 Low (v3.1)<br>6.3 Medium (v4.0) | `livepick-plus` fetches its configuration over cleartext HTTP without an integrity check | `ac1ae99726f57a8b83c675d2326d6e6d2599fd64be5cf93d31b6fbc617c60942` |
