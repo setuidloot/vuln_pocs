@@ -86,6 +86,7 @@ PERFORMANCE OF THIS SOFTWARE.
 |---|---|---|
 | **7.2 High** | **ERF3M90H remote accepts a new pairing key from a spoofed host address**<br>[ERF3M90H-F1](hisense/erf3m90h/ERF3M90H-F1-erf3m90h-remote-accepts-a-new-pairing-key-from/) · CVSS 3.1: 8.1 High | Hisense ERF3M90H voice remote |
 | **5.3 Medium** | **ERF3M90H remote broadcasts the address of its paired host**<br>[ERF3M90H-F2](hisense/erf3m90h/ERF3M90H-F2-erf3m90h-remote-broadcasts-the-address-of-its/) · CVSS 3.1: 4.3 Medium | Hisense ERF3M90H voice remote |
+| **8.7 High** | **ERF3M90H remote accepts a firmware image without a signature check**<br>[ERF3M90H-F3](hisense/erf3m90h/ERF3M90H-F3-erf3m90h-remote-accepts-a-firmware-image/) · CVSS 3.1: 8.8 High | Hisense ERF3M90H voice remote |
 | **7.1 High** | **ERF3M90H remote erases its pairing records after an unauthenticated one-byte write**<br>[ERF3M90H-F4](hisense/erf3m90h/ERF3M90H-F4-erf3m90h-remote-erases-its-pairing-records/) · CVSS 3.1: 6.5 Medium | Hisense ERF3M90H voice remote |
 | **7.1 High** | **ERF3M90H remote stops when a write overflows a 24-byte stack buffer**<br>[ERF3M90H-F5](hisense/erf3m90h/ERF3M90H-F5-erf3m90h-remote-stops-when-a-write-overflows-a/) · CVSS 3.1: 6.5 Medium | Hisense ERF3M90H voice remote |
 | **5.3 Medium** | **ERF3M90H remote returns memory outside its attribute table for handle 0**<br>[ERF3M90H-F6](hisense/erf3m90h/ERF3M90H-F6-erf3m90h-remote-returns-memory-outside-its/) · CVSS 3.1: 4.3 Medium | Hisense ERF3M90H voice remote |
