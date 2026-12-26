@@ -111,8 +111,10 @@ The PoC uses the `0C` command only. It does not send `0E` or `5A 01`, and it doe
 
 - A Windows, Linux or macOS host with an x86-64 build of Python 3.7 to 3.10. On macOS, use the Python from python.org.
 - An nRF52840 USB dongle.
-- The Python package: `pip install -r poc/requirements.txt`.
+- The Python package: `pip install --only-binary :all: -r poc/requirements.txt`.
 - A Bluetooth LE scanner that shows the raw advertising data.
+
+The option `--only-binary :all:` selects packages that do not need a compiler.
 
 The `pc-ble-driver-py` package contains the firmware for the dongle. The file is `hex/sd_api_v5/connectivity_4.1.4_usb_with_s132_5.1.0_dfu_pkg.zip`, in the directory of the `pc_ble_driver_py` module.
 
@@ -123,7 +125,7 @@ The PoC replaces the key of the paired host. After the test, pair the remote wit
 1. Program the dongle with the connectivity firmware.
 2. Scan for the remote and record its address as `<REMOTE_BD_ADDR>`.
 3. In the advertising data, find the manufacturer-specific field that starts with `0D 00`.
-4. Read the 6 bytes after `0D 00` and reverse their order. This is `<HOST_BD_ADDR>`.
+4. Read the 6 bytes after `0D 00` and keep their order. This is `<HOST_BD_ADDR>`.
 5. Turn off the paired host, or move it out of range.
 6. Run `python poc/voice_capture.py --port <SERIAL_PORT> --target <REMOTE_BD_ADDR> --as <HOST_BD_ADDR> --wav voice.wav`.
 7. Speak near the remote for 15 s.
