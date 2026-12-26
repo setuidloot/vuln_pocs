@@ -37,7 +37,7 @@ These are examples of the reasons:
 
 ## Index
 
-24 vulnerabilities, in one table for each credit.
+25 vulnerabilities, in one table for each credit.
 
 ### Reported before us, our PoC
 
@@ -76,4 +76,5 @@ These are examples of the reasons:
 |---|---|---|---|---|---|---|---|---|---|
 | Hisense | ERF3M90H voice remote | Remote control | [ERF3M90H-F1](hisense/erf3m90h/ERF3M90H-F1-erf3m90h-remote-accepts-a-new-pairing-key-from/) | Not assigned | None | Telink TC32; ERF3M90H | 8.1 High (v3.1)<br>7.2 High (v4.0) | ERF3M90H remote accepts a new pairing key from a spoofed host address | `50493112e64ae63da224b0a7abab89d9e1b45b15553ae28026f786f7c6294307` |
 | Hisense | ERF3M90H voice remote | Remote control | [ERF3M90H-F4](hisense/erf3m90h/ERF3M90H-F4-erf3m90h-remote-erases-its-pairing-records/) | Not assigned | None | Telink TC32; ERF3M90H | 6.5 Medium (v3.1)<br>7.1 High (v4.0) | ERF3M90H remote erases its pairing records after an unauthenticated one-byte write | `7dbae8dd51a3605bdab6f85eb25c2e731277357c401d3e69ec125d803d126b30` |
+| Hisense | ERF3M90H voice remote | Remote control | [ERF3M90H-F5](hisense/erf3m90h/ERF3M90H-F5-erf3m90h-remote-stops-when-a-write-overflows-a/) | Not assigned | None | Telink TC32; ERF3M90H | 6.5 Medium (v3.1)<br>7.1 High (v4.0) | ERF3M90H remote stops when a write overflows a 24-byte stack buffer | `e0daddf3db0b1c7d999ab1d3af44784e59d74eb2c72a991faacd440f9b292e6e` |
 | Hisense | ERF3M90H voice remote | Remote control | [ERF3M90H-F7](hisense/erf3m90h/ERF3M90H-F7-erf3m90h-remote-starts-its-microphone-without/) | Not assigned | None | Telink TC32; ERF3M90H | 6.5 Medium (v3.1)<br>7.1 High (v4.0) | ERF3M90H remote starts its microphone without an authenticated key | `e85447b2f1d8499b4420c4fe4f7200c06e15b36e3452769bc01f397ddbc3e471` |
