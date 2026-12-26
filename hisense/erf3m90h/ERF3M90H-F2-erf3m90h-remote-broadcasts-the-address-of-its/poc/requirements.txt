@@ -1,0 +1,2 @@
+pyserial>=3.5
+pc-ble-driver-py==0.17.0
