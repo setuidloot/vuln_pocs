@@ -1,0 +1,9 @@
+{
+  "id": "com.example.publicprobe",
+  "version": "1.0.0",
+  "vendor": "Example",
+  "type": "web",
+  "main": "index.html",
+  "title": "public-group probe",
+  "icon": "icon.png"
+}
