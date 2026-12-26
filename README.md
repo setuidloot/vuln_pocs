@@ -37,7 +37,7 @@ These are examples of the reasons:
 
 ## Index
 
-22 vulnerabilities, in one table for each credit.
+23 vulnerabilities, in one table for each credit.
 
 ### Reported before us, our PoC
 
@@ -67,6 +67,7 @@ These are examples of the reasons:
 | LG Electronics | webOS TV | Smart TV | [LGTV-2026-0064](lg/webos-tv/LGTV-2026-0064-signapp-signs-any-directory-with-the-platform/) | Not assigned | None | o18 / W18O, m16p3 / W19H, o20 / W20O, o20n / W21O, k8hp / W22H, o22n / W23O, o22n3 / W24G+W25G, M23 / 43UH5Q-E; OLED77B2AUA (tested), 43UH5Q-E (tested) | 5.5 Medium (v3.1)<br>6.8 Medium (v4.0) | `signApp` signs any directory with the platform application key | `15d79cf3a568ca50e1db1b5ed76a70722ca98a799c2826758b34cac2067ff5eb` |
 | LG Electronics | webOS TV | Smart TV | [LGTV-2026-0065](lg/webos-tv/LGTV-2026-0065-verifyappsigning-ignores-media-files-and-file/) | Not assigned | None | o18 / W18O, m16p3 / W19H, o20 / W20O, o20n / W21O, k8hp / W22H, o22n / W23O, o22n3 / W24G+W25G, M23 / 43UH5Q-E; OLED77B2AUA (tested), 43UH5Q-E (tested) | 5.5 Medium (v3.1)<br>6.8 Medium (v4.0) | `verifyAppSigning` ignores media files and file names in signed applications | `c227a5564ada1af488f7633f5bd25feca86ef55840e51db62f46992c0bc21e90` |
 | LG Electronics | webOS TV | Smart TV | [LGTV-2026-0069](lg/webos-tv/LGTV-2026-0069-crypto-decryptfile-reads-past-the-end-of-short/) | Not assigned | None | m16p3 / W19H, o20 / W20O, o20n / W21O, k8hp / W22H, o22n / W23O, o22n3 / W24G+W25G, M23 / 43UH5Q-E; OLED77B2AUA (tested), 43UH5Q-E (tested) | 3.3 Low (v3.1)<br>4.8 Medium (v4.0) | `crypto/decryptFile` reads past the end of short keys and IVs | `920776709ddb165fd5aa435c67212b689f00f5c584b68e908a14adc20b431402` |
+| LG Electronics | webOS TV | Smart TV | [LGTV-2026-0070](lg/webos-tv/LGTV-2026-0070-crypto-checksestore-shows-applications-which/) | Not assigned | None | o18 / W18O, m16p3 / W19H, o20 / W20O, o20n / W21O, k8hp / W22H, o22n / W23O, o22n3 / W24G+W25G, M23 / 43UH5Q-E; OLED77B2AUA (tested), 43UH5Q-E (tested) | 3.3 Low (v3.1)<br>4.8 Medium (v4.0) | `crypto/checkSeStore` shows applications which secrets the TV holds | `48fb6bb52c8f290d5f9389cb3a4818a3553e7d2aee90099cc0f269fc85ccb983` |
 | LG Electronics | webOS TV | Smart TV | [LGTV-2026-0098](lg/webos-tv/LGTV-2026-0098-micomservice-writes-unsigned-firmware-from-any/) | Not assigned | None | W22O, o22n / W23O, k8hp / W22H, W24H, W23M, W25P, o22n3 / W24G+W25G, W26O; 27LX6T (StanbyME 2) | 8.4 High (v3.1)<br>6.2 Medium (v4.0) | `micomservice` writes unsigned firmware from any application to the Zerowatt microcontroller | `d05063163d3f7e67f6bd7460e649addc0db0d8efb370c3167ee8983fc911a73c` |
 
 ### Matthew McCord (blacksheep@mccord.ai)
