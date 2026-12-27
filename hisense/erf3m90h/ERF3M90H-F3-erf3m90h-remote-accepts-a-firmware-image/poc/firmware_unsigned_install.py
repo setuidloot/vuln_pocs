@@ -133,6 +133,7 @@ class Remote(BLEDriverObserver):
                  att_mtu: int = ATT_MTU) -> None:
         self.port = port
         self.att_mtu = att_mtu
+        self.read_mark = 0   # how far collect() has consumed self.replies
         self.driver = BLEDriver(serial_port=port, baud_rate=baud)
         self.driver.observer_register(self)
         self.conn_handle: int | None = None
@@ -624,6 +625,14 @@ import struct  # noqa: E402
 # Image header fields, read from the image rather than assumed.
 OFF_BOOT_MAGIC = 0x08      # 4 B, "KNLT" on the shipping image
 OFF_OTA_CONSTANT = 0x14    # 2 B, the value an update header must carry
+OFF_BIN_VERSION = 0x16     # 2 B, minor then major, as 07 01 for 1.07. The
+                           # updater never reads this, but the image carries it
+                           # right after the OTA constant, and the same pair
+                           # appears in the descriptor past the image end. A
+                           # boot path that installs only a newer build would
+                           # read it here.
+OFF_CHECKSUM = 0x04        # 4 B, the word FUN_0000DCE8 compares after activate
+CHECKSUM_BIAS = 0x3FC      # the constant FUN_0000D9B4 adds
 OFF_IMAGE_LENGTH = 0x18    # 4 B, the length activate reads back from the bank
 
 BOOT_MAGIC = b"KNLT"
@@ -641,12 +650,17 @@ BANK_BASE = 0x040000
 OP_HEADER = 0xF0
 OP_BLOCK = 0xF1
 OP_ACTIVATE = 0x84
+OP_BLOCK_REPLY = 0xF0   # a stored-block acknowledgement
 OP_VERSION = 0x82
 OP_STATUS = 0x83
 
 REPLIES = {
     0xF0: "block stored",
-    0xF2: "activate refused: the length in the bank is out of range",
+    0xF2: ("refused: either the length in the bank is out of range, or the "
+           "deferred check found the checksum at 0x04 does not match the sum "
+           "the firmware computes over the staged image"),
+    0xF5: "deferred check passed, stage 1",
+    0xF6: "deferred check passed, stage 2: the bank is accepted",
     0xF3: "header refused: the image does not fit the bank",
     0xF4: "header refused: the constant is wrong",
     0xF7: "status",
@@ -692,10 +706,26 @@ class Installer(Remote):
             err = self.write(cccd, bytes([0x01, 0x00]))
             print(f"  0x{cccd:04x} -> {name:24s} {err or 'subscribed'}")
 
+    def collect(self, timeout: float = 1.0) -> bytes | None:
+        """Return the next unread 5C reply, without writing anything.
+
+        The verdict after activate arrives on a firmware timer rather than as
+        an answer to a request, so it has to be waited for, not asked for.
+        """
+        deadline = time.time() + timeout
+        while time.time() < deadline and self.conn_handle is not None:
+            if len(self.replies) > self.read_mark:
+                reply = self.replies[self.read_mark]
+                self.read_mark += 1
+                return reply
+            time.sleep(0.01)
+        return None
+
     def ask(self, data: bytes, want: int | None = None,
             timeout: float = 2.0) -> bytes | None:
         """Write to 0x4F and wait for the next 5C reply."""
         mark = len(self.replies)
+        self.read_mark = mark + 1
         err = self.write(H_HID_OUT_5F, data)
         if err:
             print(f"  write {data.hex()} refused: {err}")
@@ -735,7 +765,9 @@ class Installer(Remote):
 
 
 def build_image(path: str, set_version: str | None,
-                old_version: bytes) -> tuple[bytes, list[int], str | None]:
+                old_version: bytes,
+                binary_version: str | None = None,
+                ) -> tuple[bytes, list[int], str | None]:
     """Read the base image, trim it to its own length word, and patch it."""
     raw = pathlib.Path(path).read_bytes()
     if len(raw) < 0x20:
@@ -762,6 +794,34 @@ def build_image(path: str, set_version: str | None,
         if not patched:
             return b"", [], (f"{old_version.decode()} does not appear in the "
                              "image, so there is nothing to patch")
+    if binary_version:
+        try:
+            major_text, minor_text = binary_version.split(".")
+            major, minor = int(major_text), int(minor_text)
+        except ValueError:
+            return b"", [], ("--set-binary-version wants major.minor, "
+                             f"such as 1.08, not {binary_version!r}")
+        if not (0 <= major <= 255 and 0 <= minor <= 255):
+            return b"", [], "--set-binary-version fields must each fit in a byte"
+        image[OFF_BIN_VERSION] = minor
+        image[OFF_BIN_VERSION + 1] = major
+        patched.append(OFF_BIN_VERSION)
+    # FUN_0000D9B4 sums every byte of the staged image over the length it reads
+    # from the bank, subtracts the four bytes at 0x04..0x07, and adds 0x3FC.
+    # FUN_0000DCE8 compares that against the word stored at 0x04. Because the
+    # four bytes are subtracted, they cancel, so the word that satisfies the
+    # check is the sum of the image with 0x04..0x07 taken as zero, plus 0x3FC.
+    # Any edit to the image changes that sum, so this has to come last.
+    scratch = bytearray(image)
+    scratch[OFF_CHECKSUM:OFF_CHECKSUM + 4] = b"\x00\x00\x00\x00"
+    # The sum is taken over the bank as it actually sits in flash, and the block
+    # handler forces byte 8 to 0xFF there. Summing the file instead leaves the
+    # result short by 0xFF - 0x4B = 180, which is the exact gap between this
+    # calculation and the word the factory image stores.
+    scratch[FORCED_BYTE_INDEX] = 0xFF
+    checksum = (sum(scratch) + CHECKSUM_BIAS) & 0xFFFFFFFF
+    struct.pack_into("<I", image, OFF_CHECKSUM, checksum)
+    patched.append(OFF_CHECKSUM)
     return bytes(image), patched, None
 
 
@@ -780,9 +840,21 @@ def main() -> int:
                          "runs the preflight, prints the plan and stops")
     ap.add_argument("--no-activate", action="store_true",
                     help="upload every block but do not set the boot flag")
+    ap.add_argument("--verdict-wait", type=float, default=20.0,
+                    help="how long to wait after activate for the deferred "
+                         "checksum verdict, 5C F5 and 5C F6 on success or "
+                         "5C F2 on a mismatch")
+    ap.add_argument("--block-retries", type=int, default=5,
+                    help="how many times to resend a block whose write fails. "
+                         "The dongle's RPC link drops under a long transfer, "
+                         "and the firmware expects the same index again")
+    ap.add_argument("--set-binary-version", default=None, metavar="MAJOR.MINOR",
+                    help="rewrite the binary version at 0x16, minor then major. "
+                         "--set-version only changes the printable strings, so "
+                         "without this the image keeps the binary version "
+                         "of the installed firmware")
     ap.add_argument("--blocks", type=int, default=0,
-                    help="stop after this many blocks, for a partial run. 0 "
-                         "sends the whole image")
+                    help="how many blocks to send. 0, the default, means every block. To write nothing at all, leave off --confirm-install")
     ap.add_argument("--write-cmd", action="store_true",
                     help="send blocks as Write Commands. Faster, but a lost "
                          "block is not retransmitted and breaks the sequence")
@@ -798,7 +870,8 @@ def main() -> int:
 
     banner("the image")
     image, patched, err = build_image(args.image, args.set_version or None,
-                                      args.old_version.encode("ascii"))
+                                      args.old_version.encode("ascii"),
+                                      args.set_binary_version)
     if err:
         print(f"  {err}")
         return 1
@@ -919,15 +992,29 @@ def main() -> int:
               "interlock, not an error.")
         print("")
         start = time.time()
+        retried = 0
         for index in range(planned):
             chunk = image[index * BLOCK_BYTES:(index + 1) * BLOCK_BYTES]
             chunk = chunk.ljust(BLOCK_BYTES, b"\xFF")
-            if args.write_cmd:
-                err = remote.send_block_cmd(index, chunk)
-            else:
-                err = remote.send_block(index, chunk)
+            # The dongle's RPC link drops under a sustained transfer, which is
+            # a host-side fault and not the remote refusing a block. The block
+            # counter only advances on a stored block, so resending the same
+            # index is what the firmware expects after a failure.
+            for attempt in range(args.block_retries + 1):
+                if args.write_cmd:
+                    err = remote.send_block_cmd(index, chunk)
+                else:
+                    err = remote.send_block(index, chunk)
+                if err is None:
+                    break
+                if attempt < args.block_retries:
+                    retried += 1
+                    remote.vsay(1, f"block {index} attempt {attempt + 1} failed "
+                                   f"({err}); resending the same index")
+                    time.sleep(0.2)
             if err:
-                print(f"  block {index} failed: {err}")
+                print(f"  block {index} failed after "
+                      f"{args.block_retries + 1} attempts: {err}")
                 print(f"  {stored} blocks were stored. The bank holds a partial "
                       "image, which cannot boot.")
                 return 2
@@ -947,6 +1034,8 @@ def main() -> int:
                 return 2
 
         if stored != blocks:
+            if retried:
+                print(f"  {retried} block writes were retried.")
             banner("stopping: a partial image was uploaded on purpose")
             print(f"  {stored} of {blocks} blocks are in the bank. It cannot "
                   "boot, and activate is not sent.")
@@ -962,16 +1051,61 @@ def main() -> int:
         banner("step 3: activate, 5C 84")
         print("  This sets the persistent boot flag. The next start selects the "
               "uploaded image.")
-        reply = remote.ask(bytes([0x5C, OP_ACTIVATE, 0x00]), timeout=5.0)
+        # The last blocks are still being acknowledged when activate goes out,
+        # so a 5C F0 arriving here is a block reply and not the answer to 5C 84.
+        # Treating one as the answer reports a success that was never observed.
+        deadline = time.time() + 5.0
+        reply = None
+        while time.time() < deadline:
+            candidate = remote.ask(bytes([0x5C, OP_ACTIVATE, 0x00]),
+                                   timeout=max(0.5, deadline - time.time()))
+            if candidate is None:
+                break
+            if len(candidate) > 1 and candidate[1] == OP_BLOCK_REPLY:
+                index = int.from_bytes(candidate[2:4], "little")
+                remote.vsay(1, f"discarding a late block reply for index "
+                               f"{index}; it is not the activate answer")
+                continue
+            reply = candidate
+            break
         if reply is None:
-            print("  no reply, which is what 0x00DA24 does on success: it sets "
-                  "the flag and sends nothing.")
+            print("  no immediate reply to 5C 84, which is expected: the verdict "
+                  "is deferred.")
             activated = True
         elif reply[1] == 0xF2:
             print(f"  reply {reply.hex()}: {REPLIES[0xF2]}")
             return 2
         else:
             print(f"  reply {reply.hex()}: {REPLIES.get(reply[1], 'unknown')}")
+            activated = True
+
+        # FUN_0000DCE8 runs on a timer after activate. It checksums the bank and
+        # answers 5C F5 then 5C F6 when the stored word at 0x04 matches, or
+        # 5C F2 when it does not. Disconnecting before it fires loses the
+        # verdict.
+        banner(f"step 3b: waiting {args.verdict_wait:.0f}s for the deferred check")
+        verdict = None
+        end = time.time() + args.verdict_wait
+        while time.time() < end:
+            note = remote.collect(timeout=min(1.0, max(0.1, end - time.time())))
+            if not note:
+                continue
+            print(f"  {note.hex()}: {REPLIES.get(note[1], 'unknown')}")
+            if note[1] in (0xF5, 0xF6):
+                verdict = "accepted"
+            elif note[1] == 0xF2:
+                verdict = "refused"
+                break
+        if verdict == "refused":
+            print("  The bank was refused. The checksum at 0x04 did not match "
+                  "what the firmware computed over the staged image.")
+            return 2
+        if verdict == "accepted":
+            print("  The remote accepted the bank and restarts into it.")
+        else:
+            print("  No verdict arrived. It is possible that the check did "
+                  "not run.")
+        if False:
             activated = True
     finally:
         remote.close()
@@ -994,8 +1128,9 @@ def main() -> int:
             print("  The remote did not advertise. It is either asleep, or the "
                   "uploaded image does not run.")
             print("  Press a key on the remote and run this script again with "
-                  "--blocks 0 --no-activate to read the version without "
-                  "writing.")
+                  "the same command without --confirm-install to read the "
+                  "version without writing anything. --blocks 0 means every "
+                  "block, not none.")
             return 3
         if not again.secure(keys):
             return 3

@@ -20,7 +20,7 @@
 
 ## Summary
 
-The Hisense ERF3M90H voice remote has a firmware update interface on Bluetooth Low Energy (LE). The remote does not check a signature or a digest of the image. An attacker in Bluetooth range uploads a changed image to the update bank of the remote. The upload is confirmed on a remote. The start of the uploaded image is not tested.
+The Hisense ERF3M90H voice remote has a firmware update interface on Bluetooth Low Energy (LE). The remote does not check a signature or a digest of the image. Its only check is a sum of the image bytes, which the sender calculates. An attacker in Bluetooth range uploads a changed image, and the remote starts it. This result is confirmed on a remote.
 
 ## Affected products
 
@@ -38,17 +38,23 @@ The update interface uses the attribute with handle `0x4F`. Each command starts 
 | `5C 83 00` | Status query | `5C F7` |
 | `5C F0` | Header: a constant of 2 bytes, 4 bytes that are not used, and the size | `5C F8` |
 | `5C F1` | Block: an index of 16 bits and 16 bytes of data | `5C F0` |
-| `5C 84` | Activation | None |
+| `5C 84` | Activation | `5C F5` and `5C F6`, or `5C F2` |
 
 The header handler at `0x00DB50` compares the 2 bytes with a constant. The constant is the same in each copy of the firmware, at offset `0x14` of the image. If the constant is wrong, the reply is `5C F4`. The handler also checks the size, which is in units of 128 bytes. It then erases the update bank at `0x040000`.
 
 The block handler at `0x00DABC` writes each block to the update bank. It writes byte 8 of block 0 as `0xFF`, so an incomplete image has no valid start mark.
 
-The activation handler at `0x00DA24` reads the image length from the update bank and checks its range. It then sets the start flag in the non-volatile memory.
+The activation handler at `0x00DA24` reads the image length from the update bank and checks its range. If the length is out of range, the reply is `5C F2`.
 
-No handler checks a signature, a digest or a checksum of the image. All the checks use a constant or a value that the sender supplies.
+A check then runs on a timer. The function at `0x00D9B4` adds all bytes of the image in the update bank. It subtracts the 4 bytes at offset `0x04` and adds the constant `0x3FC`. The function at `0x00DCE8` compares the result with the word at offset `0x04`.
 
-A remote accepts a changed image of 112887 bytes. The changed image has the version text `V9.99`. The remote accepts the header and stores all 7056 blocks, and it sends the reply `5C F0` for each block.
+If the values are equal, the remote sends `5C F5` and `5C F6`. It then restarts and starts the uploaded image. If the values are not equal, the remote sends `5C F2` and continues to use its installed firmware.
+
+The sum uses no key. A sender calculates the word at offset `0x04` from the image. The sum uses the value `0xFF` for byte 8, because the block handler writes this value.
+
+No handler checks a signature or a digest of the image. All the checks use a constant or a value that the sender supplies.
+
+A remote accepts and starts a changed image of 112887 bytes. The changed image has the version text `V1.08` and the binary version 1.08 at offset `0x16`. The remote stores all 7056 blocks and sends `5C F5` and `5C F6`. It then restarts without a power cycle. Before the update, the software revision and the update interface show `V1.07`. After the restart, they show `V1.08`.
 
 ## Attack requirements
 
@@ -65,11 +71,9 @@ The attacker also needs a copy of the firmware image of the remote, or the 2 byt
 
 ## Impact
 
-The attacker replaces the content of the update bank with an image that the attacker selects. This result is confirmed.
+The attacker replaces the firmware of the remote with an image that the attacker selects, and the remote starts the image. This result is confirmed with an image that has changed version data.
 
-The effect of the activation is not tested. The firmware code sets the start flag and does not check the image. If the boot ROM starts the uploaded image, the attacker controls the remote. The code of the attacker then controls the microphone, the keys, the infrared transmitter and the radio. It can also stop all functions of the remote.
-
-The impact metrics of the score use this assumption.
+Firmware from the attacker controls the microphone, the keys, the infrared transmitter and the radio. It can also stop all functions of the remote.
 
 ## CVSS rationale
 
@@ -80,9 +84,9 @@ The impact metrics of the score use this assumption.
 - `PR:N`: The attacker needs no key. The remote accepts a new pairing from a device that uses the host address.
 - `UI:N`: An idle remote accepts the connection and the commands without an action from the user.
 - `S:U`: The defect and its effects are in the remote.
-- `C:H`: Replacement firmware controls the microphone and the keys. This assumes that the boot ROM starts the uploaded image.
-- `I:H`: The remote writes the image to flash memory and sets the start flag without a signature check.
-- `A:H`: Replacement firmware can stop each function of the remote. This assumes that the boot ROM starts the uploaded image.
+- `C:H`: Replacement firmware controls the microphone and the keys.
+- `I:H`: The remote writes the image to flash memory and starts it without a signature check.
+- `A:H`: Replacement firmware can stop each function of the remote.
 
 ### CVSS v4.0
 
@@ -91,9 +95,9 @@ The impact metrics of the score use this assumption.
 - `AT:N`: An idle remote accepts the connection in its usual state. The score does not include a TV that connects first.
 - `PR:N`: The attacker needs no key. The remote accepts a new pairing from a device that uses the host address.
 - `UI:N`: An idle remote accepts the connection and the commands without an action from the user.
-- `VC:H`: Replacement firmware controls the microphone and the keys. This assumes that the boot ROM starts the uploaded image.
-- `VI:H`: The remote writes the image to flash memory and sets the start flag without a signature check.
-- `VA:H`: Replacement firmware can stop each function of the remote. This assumes that the boot ROM starts the uploaded image.
+- `VC:H`: Replacement firmware controls the microphone and the keys.
+- `VI:H`: The remote writes the image to flash memory and starts it without a signature check.
+- `VA:H`: Replacement firmware can stop each function of the remote.
 - `SC:N`: The attack does not read data from the TV.
 - `SI:N`: The attack does not change data on the TV.
 - `SA:N`: The attack does not stop the TV.
@@ -103,7 +107,7 @@ The impact metrics of the score use this assumption.
 The directory `poc/` contains 2 scripts. Each script connects to the remote with the address of the paired host.
 
 - `ota_unsigned_update.py` sends a version query and a header with a wrong constant. It does not pair, and it does not change the remote.
-- `firmware_unsigned_install.py` pairs with the remote and uploads a firmware image. Before the upload, it changes the version text in the image from `V1.07` to `V9.99`.
+- `firmware_unsigned_install.py` pairs with the remote, uploads a firmware image and sends the activation command. Before the upload, it changes the version data in the image and calculates the word at offset `0x04`.
 
 ### Requirements
 
@@ -125,14 +129,19 @@ The `pc-ble-driver-py` package contains the firmware for the dongle. The file is
 4. Read the 6 bytes after `0D 00` and keep their order. This is `<HOST_BD_ADDR>`.
 5. Turn off the paired host, or move it out of range.
 6. Run `python poc/ota_unsigned_update.py --port <SERIAL_PORT> --target <REMOTE_BD_ADDR> --as <HOST_BD_ADDR>`.
-7. Run `python poc/firmware_unsigned_install.py --port <SERIAL_PORT> --target <REMOTE_BD_ADDR> --as <HOST_BD_ADDR> --image <IMAGE>`.
+7. Run `python poc/firmware_unsigned_install.py --port <SERIAL_PORT> --target <REMOTE_BD_ADDR> --as <HOST_BD_ADDR> --image <IMAGE> --set-version V1.08 --set-binary-version 1.08`.
 8. Run the command of step 7 again with `--confirm-install --no-activate`.
+9. Run the command of step 7 again with `--confirm-install`.
 
 Write each address in the format `00:11:22:33:44:55`. The script uses the host address as a public address.
 
-Step 7 pairs with the remote and writes no image. The pairing replaces the key of the host, so the host must pair with the remote again. Step 8 erases the update bank and uploads all blocks. It does not set the start flag, and the remote continues to use its installed firmware.
+Step 7 pairs with the remote and writes no image. The pairing replaces the key of the host, so the host must pair with the remote again. Step 8 erases the update bank and uploads all blocks. It does not send the activation command, and the remote continues to use its installed firmware. Step 9 uploads all blocks again and sends the activation command.
 
-Caution: without `--no-activate`, the script sends the activation command. The result of this command is not tested. If the remote cannot start the uploaded image, only a flash programmer can repair the remote.
+The option `--old-version` gives the version text in the image, if it is not `V1.07`.
+
+A long transfer can cause write errors on the dongle. The script sends a block again after an error.
+
+Caution: step 9 replaces the firmware of the remote. If the uploaded image does not operate, only a flash programmer can repair the remote.
 
 ### Expected result
 
@@ -152,6 +161,15 @@ For step 8:
 - The script prints a reply that ends with `header accepted, bank erased, session open`.
 - The script prints a progress line for each 256 blocks.
 - The script prints `stopping before activate, as asked` and exits with status 0.
+
+For step 9:
+
+- After the last block, the script prints 2 lines that contain `deferred check passed`.
+- The script prints `The remote accepted the bank and restarts into it.`
+- The script connects again and prints the versions. The result shows `(changed)` for the software revision and the update interface.
+- The script prints `The remote is running an image this script supplied.` and exits with status 0.
+
+If the remote refuses the image, the script prints a reply that starts with `5cf2` and exits with status 2. If the versions do not change, the script exits with status 3.
 
 ## Mitigation
 
