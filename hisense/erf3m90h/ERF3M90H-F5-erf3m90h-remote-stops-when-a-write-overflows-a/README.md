@@ -49,7 +49,7 @@ A record starts with a 2-byte handle and a 2-byte length. The value of the write
 | 20 to 23 | The saved register `r4` |
 | 24 to 27 | The saved return address |
 
-The dispatcher returns with the instruction `tpop {r4, pc}` at `0x00C460`. This instruction loads the saved return address into the program counter. The stack frame has no cookie, and the memory map of the firmware is fixed.
+The dispatcher returns with the instruction `tpop {r4, pc}` at `0x00C460`. This instruction loads the saved return address into the program counter. This step is confirmed in the firmware code and not on a remote. The stack frame has no cookie, and the memory map of the firmware is fixed.
 
 The four attributes declare a length of 20 bytes. For other attributes, the remote compares the length of a write with the declared length. It rejects a longer write with the error `Invalid Attribute Value Length`. The write callback of the four attributes skips this check. Their permissions do not require authentication or encryption.
 
@@ -76,7 +76,15 @@ A write of 24 bytes changes the saved register, and the remote continues to oper
 
 The remote keeps its pairing and operates again after the stop. The attacker can repeat the write.
 
-A write of 28 bytes sets all four bytes of the return address. Code execution is not confirmed, and the scores do not include it.
+A write of 28 bytes sets all four bytes at the position of the return address. The result depends on the value of these bytes:
+
+| Value of bytes 24 to 27 | Result on a remote |
+|---|---|
+| `0xDEADBEEF` | The remote stops, the link ends after about 6 s, and the remote advertises again |
+| `0x0000D9FD` | The remote stops, the link ends after about 6 s, and the remote advertises again |
+| `0x00000001` | The remote continues to operate and the link stays |
+
+These results show that the firmware uses the four bytes as an address. They do not show that the value becomes the program counter. Code execution is not confirmed, and the scores do not include it.
 
 ## CVSS rationale
 
@@ -138,6 +146,7 @@ These options select the other handles and methods:
 - `--handle 0x4C`, `--handle 0x4F` or `--handle 0x53` selects a different attribute.
 - `--path write-cmd` sends each value as a Write Command.
 - `--path prepared --mtu 0` sends each value with Prepare Write requests at the default MTU.
+- `--overflow-bytes 28 --lr <VALUE>` writes a 32-bit value at bytes 24 to 27. The result then shows how the link ended and if the remote advertised again.
 
 ### Expected result
 
