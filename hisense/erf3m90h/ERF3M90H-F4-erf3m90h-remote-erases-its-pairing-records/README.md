@@ -49,7 +49,9 @@ The address of the device is the only check. When a device connects, the remote 
 - The attacker uses a Bluetooth LE adapter with an address that the attacker can change.
 - The attacker reads the address of the remote and the address of the host from an advertising packet.
 
-The attacker needs no key, no account and no physical access. The remote does not have to be in pairing mode, and the user does nothing. An idle remote accepts a connection in about 5 s.
+The attacker needs no key, no account and no physical access. The remote does not have to be in pairing mode. The remote advertises for about 7.7 s after a key press, and it is silent between key presses. It also advertises immediately after a restart. The attacker waits for a key press in the usual operation of the TV and connects in this time.
+
+The scores assume that the attacker connects before the paired TV. This assumption is not tested.
 
 The attack is not confirmed with a TV in range. A TV that connects to the remote first can keep the attacker from the link.
 
@@ -68,7 +70,7 @@ The remote sets no limit on the number of writes. An attacker who stays in range
 - `AV:A`: The attacker must be in Bluetooth range of the remote.
 - `AC:L`: The attacker uses a fixed sequence, and the remote sends the necessary address in its advertising packets.
 - `PR:N`: The remote accepts the write on an unencrypted link, from a device that has no key and has not paired.
-- `UI:N`: An idle remote accepts the connection and the write without an action from the user.
+- `UI:N`: The attacker waits for a key press in the usual operation of the TV. The attacker does not cause the key press, and the user does no other action.
 - `S:U`: The defect and its effects are in the remote.
 - `C:N`: The write returns no data to the attacker.
 - `I:N`: The attacker does not control the new content of the records. The availability metric includes the loss of the records.
@@ -78,9 +80,9 @@ The remote sets no limit on the number of writes. An attacker who stays in range
 
 - `AV:A`: The attacker must be in Bluetooth range of the remote.
 - `AC:L`: The attacker defeats no protection, because the attribute does not require authentication.
-- `AT:N`: An idle remote accepts the connection in its usual state. The score does not include a TV that connects first.
+- `AT:N`: The remote advertises after each key press and after a restart. The score assumes that the attacker connects before the paired TV, which is not tested.
 - `PR:N`: The remote accepts the write on an unencrypted link, from a device that has no key and has not paired.
-- `UI:N`: An idle remote accepts the connection and the write without an action from the user.
+- `UI:N`: The attacker waits for a key press in the usual operation of the TV. The attacker does not cause the key press, and the user does no other action.
 - `VC:N`: The write returns no data to the attacker.
 - `VI:N`: The attacker does not control the new content of the records. The availability metric includes the loss of the records.
 - `VA:H`: All Bluetooth operation stops until the user starts the pairing mode and pairs the remote again.
@@ -116,7 +118,7 @@ The PoC erases the pairing records, and it cannot restore them. After the test, 
 7. When the script prints `Press a key on the remote now`, press a key on the remote.
 8. Wait until the script stops. The second scan takes 60 s.
 
-Write each address in the format `00:11:22:33:44:55`. The script uses the host address as a public address. Without `--confirm-bond-erase`, the script prints a warning and stops. Use `--scan-timeout` to change the scan time.
+Write each address in the format `00:11:22:33:44:55`. The script uses the host address as a public address. If the script does not find the remote, press a key on the remote and run the script again. Without `--confirm-bond-erase`, the script prints a warning and stops. Use `--scan-timeout` to change the scan time.
 
 ### Expected result
 

@@ -66,7 +66,9 @@ A device can send the value with three methods:
 - The attacker uses a Bluetooth LE adapter with an address that the attacker can change.
 - The attacker reads the address of the remote and the address of the host from an advertising packet.
 
-The attacker needs no key, no account and no physical access. The remote does not have to be in pairing mode, and the user does nothing. An idle remote accepts a connection in about 5 s.
+The attacker needs no key, no account and no physical access. The remote does not have to be in pairing mode. The remote advertises for about 7.7 s after a key press, and it is silent between key presses. It also advertises immediately after a restart. The attacker waits for a key press in the usual operation of the TV and connects in this time.
+
+The scores assume that the attacker connects before the paired TV. This assumption is not tested.
 
 The attack is not confirmed with a TV in range. A TV that connects to the remote first can keep the attacker from the link.
 
@@ -85,7 +87,7 @@ A write of 28 bytes sets all four bytes of the return address. Code execution is
 - `AV:A`: The attacker must be in Bluetooth range of the remote.
 - `AC:L`: The attacker uses a fixed sequence, and the remote sends the necessary address in its advertising packets.
 - `PR:N`: The remote accepts the write on an unencrypted link, from a device that has no key and has not paired.
-- `UI:N`: An idle remote accepts the connection and the write without an action from the user.
+- `UI:N`: The attacker waits for a key press in the usual operation of the TV. The attacker does not cause the key press, and the user does no other action.
 - `S:U`: The defect and its effects are in the remote.
 - `C:N`: The attack returns no data to the attacker. Code execution is not confirmed.
 - `I:N`: The confirmed effect is a stopped remote that keeps its pairing. Code execution is not confirmed.
@@ -95,9 +97,9 @@ A write of 28 bytes sets all four bytes of the return address. Code execution is
 
 - `AV:A`: The attacker must be in Bluetooth range of the remote.
 - `AC:L`: The attacker defeats no protection, because the attributes do not require authentication and the stack has no cookie.
-- `AT:N`: An idle remote accepts the connection in its usual state. The score does not include a TV that connects first.
+- `AT:N`: The remote advertises after each key press and after a restart. The score assumes that the attacker connects before the paired TV, which is not tested.
 - `PR:N`: The remote accepts the write on an unencrypted link, from a device that has no key and has not paired.
-- `UI:N`: An idle remote accepts the connection and the write without an action from the user.
+- `UI:N`: The attacker waits for a key press in the usual operation of the TV. The attacker does not cause the key press, and the user does no other action.
 - `VC:N`: The attack returns no data to the attacker. Code execution is not confirmed.
 - `VI:N`: The confirmed effect is a stopped remote that keeps its pairing. Code execution is not confirmed.
 - `VA:H`: The remote stops and the link ends. The attacker can repeat the write.
@@ -131,7 +133,7 @@ The `pc-ble-driver-py` package contains the firmware for the dongle. The file is
 5. Turn off the paired host, or move it out of range.
 6. Run `python poc/queued_write_overflow.py --port <SERIAL_PORT> --target <REMOTE_BD_ADDR> --as <HOST_BD_ADDR>`.
 
-Write each address in the format `00:11:22:33:44:55`. The script uses the host address as a public address.
+Write each address in the format `00:11:22:33:44:55`. The script uses the host address as a public address. If the script does not find the remote, press a key on the remote and run the script again.
 
 These options select the other handles and methods:
 
