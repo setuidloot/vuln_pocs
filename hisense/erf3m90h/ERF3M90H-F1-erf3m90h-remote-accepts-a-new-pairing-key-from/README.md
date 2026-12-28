@@ -57,7 +57,9 @@ The remote then writes the new key to the record of the paired host. The new key
 - The attacker uses a Bluetooth LE adapter with an address that the attacker can change.
 - The attacker reads the address of the remote and the address of the host from an advertising packet.
 
-The attacker needs no key, no account and no physical access. The remote does not have to be in pairing mode, and the user does nothing. An idle remote accepts a connection in about 5 s.
+The attacker needs no key, no account and no physical access. The remote does not have to be in pairing mode. The remote advertises for about 7.7 s after a key press, and it is silent between key presses. It also advertises immediately after a restart. The attacker waits for a key press in the usual operation of the TV and connects in this time.
+
+The scores assume that the attacker connects before the paired TV. This assumption is not tested.
 
 The attack is not confirmed with a TV in range. A TV that connects to the remote first can keep the attacker from the link.
 
@@ -81,7 +83,7 @@ The attack changes the stored key only. It does not change the firmware or the s
 - `AV:A`: The attacker must be in Bluetooth range of the remote.
 - `AC:L`: The attacker uses a fixed sequence, and the remote sends the necessary address in its advertising packets.
 - `PR:N`: The attacker starts with no key and no account.
-- `UI:N`: An idle remote accepts the connection and the pairing without an action from the user.
+- `UI:N`: The attacker waits for a key press in the usual operation of the TV. The attacker does not cause the key press, and the user does no other action.
 - `S:U`: The defect and its effects are in the remote.
 - `C:H`: The attacker receives room audio and each key press.
 - `I:N`: The attack does not change the firmware or the settings. The availability metric includes the loss of the stored key.
@@ -91,9 +93,9 @@ The attack changes the stored key only. It does not change the firmware or the s
 
 - `AV:A`: The attacker must be in Bluetooth range of the remote.
 - `AC:L`: The attacker defeats no protection, because the remote does not ask for the existing key.
-- `AT:N`: An idle remote accepts the connection in its usual state. The score does not include a TV that connects first.
+- `AT:N`: The remote advertises after each key press and after a restart. The score assumes that the attacker connects before the paired TV, which is not tested.
 - `PR:N`: The attacker starts with no key and no account.
-- `UI:N`: An idle remote accepts the connection and the pairing without an action from the user.
+- `UI:N`: The attacker waits for a key press in the usual operation of the TV. The attacker does not cause the key press, and the user does no other action.
 - `VC:H`: The attacker receives room audio and each key press.
 - `VI:N`: The attack does not change the firmware or the settings. The availability metric includes the loss of the stored key.
 - `VA:H`: The paired host cannot use the remote through Bluetooth until the user pairs them again.
@@ -130,7 +132,7 @@ The PoC replaces the key of the paired host. After the test, pair the remote wit
 6. Run `python poc/voice_capture.py --port <SERIAL_PORT> --target <REMOTE_BD_ADDR> --as <HOST_BD_ADDR> --wav voice.wav`.
 7. Speak near the remote for 15 s.
 
-Write each address in the format `00:11:22:33:44:55`. The script uses the host address as a public address. Use `--listen` to change the capture time.
+Write each address in the format `00:11:22:33:44:55`. The script uses the host address as a public address. If the script does not find the remote, press a key on the remote and run the script again. Use `--listen` to change the capture time.
 
 ### Expected result
 

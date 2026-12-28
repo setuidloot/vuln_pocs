@@ -434,8 +434,9 @@ def summary(watcher: "Watcher") -> int:
           f"ADV_DIRECT_IND packets matched")
     if not watcher.remotes:
         print("")
-        print("  No ERF3M90H advertisement was heard. An idle remote stops "
-              "advertising, so press a key on it and listen again while it is "
+        print("  No ERF3M90H advertisement was heard. The remote advertises "
+              "for about 7.7 s after a key press and is silent between "
+              "presses, so press a key and listen again while it is "
               "awake.")
         print("  If it still says nothing, check that the dongle runs the "
               "firmware this mode needs.")

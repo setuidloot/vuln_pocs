@@ -52,7 +52,7 @@ A host does not need the address in the `ADV_IND` packet to find its remote. The
 - The remote is paired with a host.
 - The attacker uses a Bluetooth LE receiver that shows advertising packets.
 
-The attacker needs no key, no account and no physical access. The attacker does not transmit. The remote does not have to be in pairing mode, and the user does nothing.
+The attacker needs no key, no account and no physical access. The attacker does not transmit. The remote does not have to be in pairing mode. The remote sends the packets for about 7.7 s after a key press, and it is silent between key presses. The attacker waits for a key press in the usual operation of the TV.
 
 ## Impact
 
@@ -71,7 +71,7 @@ Reception does not change data on the remote and does not stop the remote.
 - `AV:A`: The attacker must be in Bluetooth range of the remote.
 - `AC:L`: One advertising packet contains the full address.
 - `PR:N`: The receiver does not connect and does not pair.
-- `UI:N`: An idle remote sends the packets without an action from the user.
+- `UI:N`: The attacker waits for a key press in the usual operation of the TV. The attacker does not cause the key press, and the user does no other action.
 - `S:U`: The defect and its effect are in the remote.
 - `C:L`: The packet discloses one identifier and no user data.
 - `I:N`: Reception does not change data on the remote.
@@ -81,9 +81,9 @@ Reception does not change data on the remote and does not stop the remote.
 
 - `AV:A`: The attacker must be in Bluetooth range of the remote.
 - `AC:L`: The attacker defeats no protection, because the packets are not encrypted.
-- `AT:N`: The remote sends the packets in its usual state.
+- `AT:N`: The remote sends the packets after each key press. The attacker only receives, so a TV that connects does not prevent the attack.
 - `PR:N`: The receiver does not connect and does not pair.
-- `UI:N`: An idle remote sends the packets without an action from the user.
+- `UI:N`: The attacker waits for a key press in the usual operation of the TV. The attacker does not cause the key press, and the user does no other action.
 - `VC:L`: The packet discloses one identifier and no user data.
 - `VI:N`: Reception does not change data on the remote.
 - `VA:N`: Reception does not stop the remote.

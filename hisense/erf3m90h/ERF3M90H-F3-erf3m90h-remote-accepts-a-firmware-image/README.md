@@ -63,7 +63,9 @@ A remote accepts and starts a changed image of 112887 bytes. The changed image h
 - The attacker uses a Bluetooth LE adapter with an address that the attacker can change.
 - The attacker reads the address of the remote and the address of the host from an advertising packet.
 
-The attacker needs no key, no account and no physical access. The remote does not have to be in pairing mode, and the user does nothing. An idle remote accepts a connection in about 5 s.
+The attacker needs no key, no account and no physical access. The remote does not have to be in pairing mode. The remote advertises for about 7.7 s after a key press, and it is silent between key presses. It also advertises immediately after a restart. The attacker waits for a key press in the usual operation of the TV and connects in this time.
+
+The scores assume that the attacker connects before the paired TV. This assumption is not tested.
 
 The attack is not confirmed with a TV in range. A TV that connects to the remote first can keep the attacker from the link.
 
@@ -82,7 +84,7 @@ Firmware from the attacker controls the microphone, the keys, the infrared trans
 - `AV:A`: The attacker must be in Bluetooth range of the remote.
 - `AC:L`: The attacker uses a fixed sequence, and the remote sends the necessary address in its advertising packets.
 - `PR:N`: The attacker needs no key. The remote accepts a new pairing from a device that uses the host address.
-- `UI:N`: An idle remote accepts the connection and the commands without an action from the user.
+- `UI:N`: The attacker waits for a key press in the usual operation of the TV. The attacker does not cause the key press, and the user does no other action.
 - `S:U`: The defect and its effects are in the remote.
 - `C:H`: Replacement firmware controls the microphone and the keys.
 - `I:H`: The remote writes the image to flash memory and starts it without a signature check.
@@ -92,9 +94,9 @@ Firmware from the attacker controls the microphone, the keys, the infrared trans
 
 - `AV:A`: The attacker must be in Bluetooth range of the remote.
 - `AC:L`: The attacker defeats no protection, because the image has no signature.
-- `AT:N`: An idle remote accepts the connection in its usual state. The score does not include a TV that connects first.
+- `AT:N`: The remote advertises after each key press and after a restart. The score assumes that the attacker connects before the paired TV, which is not tested.
 - `PR:N`: The attacker needs no key. The remote accepts a new pairing from a device that uses the host address.
-- `UI:N`: An idle remote accepts the connection and the commands without an action from the user.
+- `UI:N`: The attacker waits for a key press in the usual operation of the TV. The attacker does not cause the key press, and the user does no other action.
 - `VC:H`: Replacement firmware controls the microphone and the keys.
 - `VI:H`: The remote writes the image to flash memory and starts it without a signature check.
 - `VA:H`: Replacement firmware can stop each function of the remote.
@@ -133,7 +135,7 @@ The `pc-ble-driver-py` package contains the firmware for the dongle. The file is
 8. Run the command of step 7 again with `--confirm-install --no-activate`.
 9. Run the command of step 7 again with `--confirm-install`.
 
-Write each address in the format `00:11:22:33:44:55`. The script uses the host address as a public address.
+Write each address in the format `00:11:22:33:44:55`. The script uses the host address as a public address. If the script does not find the remote, press a key on the remote and run the script again.
 
 Step 7 pairs with the remote and writes no image. The pairing replaces the key of the host, so the host must pair with the remote again. Step 8 erases the update bank and uploads all blocks. It does not send the activation command, and the remote continues to use its installed firmware. Step 9 uploads all blocks again and sends the activation command.
 
